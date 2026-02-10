@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu - Master Gudang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+    .nav-link { @apply flex items-center gap-3 px-4 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-all text-sm font-medium; }
+    .nav-link.active { @apply bg-orange-600 text-white shadow-lg shadow-orange-900/20; }
+    .input-field { @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none transition-all text-sm bg-white text-slate-700; }
+    .label-style { @apply block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1; }
+  </style>
+</head>
+<body class="overflow-hidden" onload="checkAuth(); loadGudang();">
+
+  <div class="flex h-screen w-full">
+    <aside class="w-72 bg-slate-900 h-full flex flex-col shrink-0 border-r border-slate-800">
+      <div class="p-8 flex items-center gap-3"><div class="bg-orange-600 p-2.5 rounded-xl"><i data-feather="database" class="text-white w-5 h-5"></i></div><h1 class="text-xl font-bold text-white tracking-tight leading-none text-white">TokoKu</h1></div>
+      <nav class="flex-1 overflow-y-auto custom-scroll px-4 space-y-6 text-white">
+        <a href="../dashboard.html" class="nav-link"><i data-feather="grid"></i> Dashboard</a>
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 px-4 mb-2"><span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Master Data</span><div class="h-[1px] flex-1 bg-slate-800"></div></div>
+          <div class="bg-slate-800/30 rounded-2xl p-1.5 border border-slate-800/50">
+            <a href="item.html" class="nav-link"><i data-feather="box"></i> Item Barang</a>
+            <a href="satuan.html" class="nav-link"><i data-feather="layers"></i> Satuan</a>
+            <a href="gudang.html" class="nav-link active"><i data-feather="database"></i> Gudang</a>
+            <a href="customer.html" class="nav-link"><i data-feather="users"></i> Customer</a>
+            <a href="supplier.html" class="nav-link"><i data-feather="truck"></i> Supplier</a>
+          </div>
+        </div>
+      </nav>
+      <div class="p-6 border-t border-slate-800"><button onclick="logout()" class="w-full flex items-center justify-center gap-3 py-3 bg-red-500/10 text-red-500 hover:bg-red-600 hover:text-white rounded-xl font-bold text-sm border border-red-500/20 transition-all"><i data-feather="log-out"></i> Logout</button></div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <header class="h-20 bg-white border-b border-slate-200 flex items-center px-10 shrink-0">
+        <h2 class="text-xl font-bold text-slate-800 tracking-tight flex items-center gap-3 uppercase">Master Data Gudang</h2>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-10 custom-scroll space-y-8">
+        <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-8 max-w-2xl">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div><label class="label-style">Kode Gudang</label><input id="kode" placeholder="GDG-01" class="input-field"></div>
+            <div><label class="label-style">Nama Gudang</label><input id="nama" placeholder="Gudang Utama" class="input-field"></div>
+          </div>
+          <div class="mt-8 flex items-center gap-4 border-t pt-6 text-white"><button onclick="createGudang()" class="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-orange-600 transition-all shadow-lg">Simpan Gudang</button><p id="msg" class="text-sm font-semibold"></p></div>
+        </div>
+
+        <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden max-w-2xl text-white">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+              <tr><th class="px-8 py-4">Kode</th><th class="px-8 py-4">Nama Gudang</th></tr>
+            </thead>
+            <tbody id="gudangTable" class="divide-y divide-slate-50 text-sm text-slate-600"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>feather.replace();</script>
+  <script src="../assets/js/config.js"></script>
+  <script src="gudang.js"></script>
+</body>
+</html>

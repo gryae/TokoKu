@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu - Laba Rugi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    .nav-link { @apply flex items-center gap-3 px-4 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-all text-sm font-medium; }
+    .nav-link.active { @apply bg-orange-600 text-white shadow-lg shadow-orange-900/20; }
+    .metric-card { @apply p-8 bg-white rounded-[2rem] border border-slate-100 shadow-sm transition-all hover:shadow-md; }
+  </style>
+</head>
+<body class="overflow-hidden" onload="initLabaRugi()">
+
+  <div class="flex h-screen w-full">
+    <aside class="w-72 bg-slate-900 h-full flex flex-col shrink-0 border-r border-slate-800 text-white">
+      <div class="p-8 flex items-center gap-3">
+        <div class="bg-orange-600 p-2.5 rounded-xl shadow-lg shadow-orange-900/40"><i data-feather="bar-chart-2"></i></div>
+        <div><h1 class="text-xl font-bold tracking-tight">TokoKu</h1><p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-none">Reports</p></div>
+      </div>
+      <nav class="flex-1 px-4 space-y-2">
+        <a href="../dashboard.html" class="nav-link"><i data-feather="grid" class="w-4 h-4"></i> Dashboard</a>
+        <div class="h-[1px] bg-slate-800 my-4 mx-4"></div>
+        <a href="penjualan.html" class="nav-link"><i data-feather="file-text" class="w-4 h-4"></i> Laporan Penjualan</a>
+        <a href="stok.html" class="nav-link"><i data-feather="box" class="w-4 h-4"></i> Laporan Stok</a>
+        <a href="aging.html" class="nav-link"><i data-feather="clock" class="w-4 h-4"></i> Aging Hutang</a>
+        <a href="laba_rugi.html" class="nav-link active"><i data-feather="trending-up" class="w-4 h-4"></i> Laba Rugi</a>
+      </nav>
+      <div class="p-6 border-t border-slate-800"><button onclick="logout()" class="w-full flex items-center justify-center gap-3 py-3 bg-red-500/10 text-red-500 hover:bg-red-600 hover:text-white rounded-xl font-bold text-sm border border-red-500/20 transition-all"><i data-feather="log-out"></i> Logout</button></div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden bg-white">
+      <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-10 shrink-0">
+        <h2 class="text-xl font-bold text-slate-800 tracking-tight flex items-center gap-3 uppercase">Laporan Laba Rugi</h2>
+        <div class="flex items-center gap-3">
+          <input type="date" id="from" class="px-4 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-orange-500">
+          <input type="date" id="to" class="px-4 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-orange-500">
+          <button onclick="loadLabaRugi()" class="bg-orange-600 text-white px-6 py-2 rounded-xl font-bold text-sm shadow-lg shadow-orange-900/20">Proses</button>
+        </div>
+      </header>
+
+      <div class="flex-1 p-10 overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="metric-card">
+            <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4"><i data-feather="shopping-cart" class="w-5 h-5"></i></div>
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Pendapatan Penjualan</p>
+            <h4 id="penjualan" class="text-2xl font-extrabold text-slate-800">Rp 0</h4>
+          </div>
+          <div class="metric-card">
+            <div class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center mb-4"><i data-feather="arrow-down-circle" class="w-5 h-5"></i></div>
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">HPP (Harga Pokok)</p>
+            <h4 id="hpp" class="text-2xl font-extrabold text-slate-800">Rp 0</h4>
+          </div>
+          <div class="metric-card">
+            <div class="w-10 h-10 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center mb-4"><i data-feather="layers" class="w-5 h-5"></i></div>
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Beban Biaya</p>
+            <h4 id="biaya" class="text-2xl font-extrabold text-slate-800">Rp 0</h4>
+          </div>
+          <div class="p-8 bg-slate-900 rounded-[2rem] shadow-2xl shadow-slate-900/30 text-white">
+            <div class="w-10 h-10 bg-orange-600 text-white rounded-xl flex items-center justify-center mb-4"><i data-feather="dollar-sign" class="w-5 h-5"></i></div>
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Laba Bersih (Net)</p>
+            <h4 id="laba" class="text-3xl font-black text-white">Rp 0</h4>
+          </div>
+        </div>
+        
+        <div class="mt-10 border-4 border-dashed border-slate-50 rounded-[3rem] p-20 flex flex-col items-center justify-center opacity-40">
+            <i data-feather="pie-chart" class="w-20 h-20 text-slate-200 mb-4"></i>
+            <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">Financial Summary Verified</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>feather.replace();</script>
+  <script src="../assets/js/config.js"></script>
+  <script src="laba_rugi.js"></script>
+</body>
+</html>

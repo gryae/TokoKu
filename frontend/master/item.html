@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu - Master Item</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    
+    /* Sidebar Styling */
+    .nav-link { 
+      @apply flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200 text-sm font-medium; 
+    }
+    .nav-link.active { 
+      @apply bg-orange-600 text-white shadow-lg shadow-orange-600/20; 
+    }
+    
+    /* Form Styling */
+    .input-field { 
+      @apply w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 outline-none transition-all text-sm bg-slate-50/50 text-slate-700 placeholder:text-slate-400; 
+    }
+    .label-style { 
+      @apply block text-[12px] font-bold text-slate-600 mb-2 ml-1; 
+    }
+
+    /* Card Animation */
+    .card-zoom { @apply transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/50; }
+  </style>
+</head>
+<body class="overflow-hidden" onload="checkAuth(); loadItems();">
+
+  <div class="flex h-screen w-full">
+    <aside class="w-72 bg-slate-950 h-full flex flex-col shrink-0 border-r border-slate-800">
+      <div class="p-8">
+        <div class="flex items-center gap-3">
+            <div class="bg-orange-600 p-2.5 rounded-xl shadow-lg shadow-orange-600/30">
+                <i data-feather="shopping-bag" class="text-white w-5 h-5"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-white tracking-tight">Toko<span class="text-orange-500">Ku</span></h1>
+                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em] leading-none">Management</p>
+            </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto custom-scroll px-4 space-y-8">
+        <div>
+            <p class="px-4 text-[11px] font-bold text-slate-600 uppercase tracking-[0.2em] mb-4">Main Menu</p>
+            <a href="../dashboard.html" class="nav-link"><i data-feather="grid" class="w-4 h-4"></i> Dashboard</a>
+        </div>
+
+        <div>
+            <p class="px-4 text-[11px] font-bold text-slate-600 uppercase tracking-[0.2em] mb-4">Master Data</p>
+            <div class="space-y-1">
+                <a href="item.html" class="nav-link active"><i data-feather="box" class="w-4 h-4"></i> Item Barang</a>
+                <a href="satuan.html" class="nav-link"><i data-feather="layers" class="w-4 h-4"></i> Satuan</a>
+                <a href="gudang.html" class="nav-link"><i data-feather="database" class="w-4 h-4"></i> Gudang</a>
+                <a href="customer.html" class="nav-link"><i data-feather="users" class="w-4 h-4"></i> Customer</a>
+                <a href="supplier.html" class="nav-link"><i data-feather="truck" class="w-4 h-4"></i> Supplier</a>
+            </div>
+        </div>
+      </nav>
+
+      <div class="p-6 border-t border-slate-900">
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-3 px-4 py-3 bg-red-500/5 text-red-500 hover:bg-red-500 hover:text-white rounded-xl transition-all duration-300 font-bold text-sm border border-red-500/10">
+          <i data-feather="power" class="w-4 h-4"></i> Logout System
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-10 shrink-0">
+        <div class="flex items-center gap-4">
+            <div class="p-2.5 bg-slate-100 text-slate-600 rounded-xl">
+                <i data-feather="package" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h2 class="text-lg font-bold text-slate-800">Master Item Barang</h2>
+                <p class="text-xs text-slate-500">Kelola daftar stok barang dan jasa Anda</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <div class="text-right mr-4 hidden md:block">
+                <p class="text-xs font-bold text-slate-800" id="user-name">Administrator</p>
+                <p class="text-[10px] text-green-500 font-medium">Online Status</p>
+            </div>
+            <div class="w-10 h-10 bg-slate-200 rounded-full border-2 border-white shadow-sm overflow-hidden">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="avatar">
+            </div>
+        </div>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-8 custom-scroll">
+        <div class="max-w-7xl mx-auto space-y-8">
+          
+          <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-8 card-zoom">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="w-8 h-1 bg-orange-500 rounded-full"></span>
+                <h3 class="font-bold text-slate-800 uppercase tracking-wider text-sm">Tambah Item Baru</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+              <div class="space-y-1">
+                <label class="label-style">Kode Item</label>
+                <input id="kode" type="text" placeholder="Contoh: SMN-01" class="input-field">
+              </div>
+              <div class="space-y-1">
+                <label class="label-style">Nama Item</label>
+                <input id="nama" type="text" placeholder="Masukkan nama barang" class="input-field">
+              </div>
+              <div class="space-y-1">
+                <label class="label-style">Tipe Item</label>
+                <div class="relative">
+                    <select id="tipe" class="input-field appearance-none">
+                        <option value="">-- Pilih Tipe --</option>
+                        <option value="barang">📦 Barang</option>
+                        <option value="jasa">🛠️ Jasa</option>
+                        <option value="rakitan">⚙️ Rakitan</option>
+                        <option value="non_inventory">📋 Non Inventory</option>
+                    </select>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="label-style">Satuan</label>
+                <select id="satuan_id" class="input-field"></select>
+              </div>
+            </div>
+
+            <div class="mt-10 flex items-center justify-between border-t border-slate-100 pt-8">
+              <div class="flex items-center gap-2">
+                <i data-feather="info" class="w-4 h-4 text-slate-400"></i>
+                <p id="msg" class="text-sm font-medium text-slate-500 italic"></p>
+              </div>
+              <button onclick="createItem()" class="bg-slate-900 text-white px-10 py-3.5 rounded-xl font-bold hover:bg-orange-600 transition-all shadow-xl shadow-slate-900/10 flex items-center gap-3 active:scale-95">
+                <i data-feather="save" class="w-4 h-4"></i> Simpan Item
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden card-zoom">
+            <div class="px-8 py-6 border-b border-slate-100 bg-slate-50/30 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-slate-800">Daftar Item Tersedia</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Menampilkan seluruh data produk di database</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="p-2 hover:bg-white rounded-lg border border-transparent hover:border-slate-200 transition-all text-slate-400 hover:text-slate-600">
+                        <i data-feather="filter" class="w-4 h-4"></i>
+                    </button>
+                    <button class="p-2 hover:bg-white rounded-lg border border-transparent hover:border-slate-200 transition-all text-slate-400 hover:text-slate-600">
+                        <i data-feather="download" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="text-slate-500 uppercase text-[11px] font-bold tracking-[0.15em]">
+                    <th class="px-8 py-5 border-b border-slate-100">Kode Item</th>
+                    <th class="px-8 py-5 border-b border-slate-100">Nama Item</th>
+                    <th class="px-8 py-5 border-b border-slate-100">Tipe</th>
+                    <th class="px-8 py-5 border-b border-slate-100">Satuan</th>
+                    <th class="px-8 py-5 border-b border-slate-100 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="itemTable" class="divide-y divide-slate-50 text-sm text-slate-600 font-medium">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    feather.replace();
+    
+    // UI Interaction Helper
+    function setMsg(text, type = 'info') {
+        const msgEl = document.getElementById('msg');
+        msgEl.innerText = text;
+        msgEl.className = `text-sm font-medium ${type === 'error' ? 'text-red-500' : 'text-orange-500'}`;
+    }
+  </script>
+  <script src="../assets/js/config.js"></script>
+  <script src="item.js"></script>
+</body>
+</html>

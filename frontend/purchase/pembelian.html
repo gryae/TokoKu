@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu - Transaksi Pembelian</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+    .nav-link { @apply flex items-center gap-3 px-4 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-all text-sm font-medium; }
+    .nav-link.active { @apply bg-orange-600 text-white shadow-lg shadow-orange-900/20; }
+    .input-field { @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none transition-all text-sm bg-white text-slate-700; }
+    .label-style { @apply block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1; }
+  </style>
+</head>
+<body class="overflow-hidden" onload="initPembelian();">
+
+  <div class="flex h-screen w-full text-white">
+    <aside class="w-72 bg-slate-900 h-full flex flex-col shrink-0 border-r border-slate-800">
+      <div class="p-8 flex items-center gap-3">
+        <div class="bg-orange-600 p-2.5 rounded-xl shadow-lg shadow-orange-900/40">
+          <i data-feather="shopping-cart" class="text-white w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-white tracking-tight">TokoKu</h1>
+          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-none">Purchase System</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto custom-scroll px-4 space-y-6">
+        <a href="../dashboard.html" class="nav-link"><i data-feather="grid" class="w-4 h-4"></i> Dashboard</a>
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 px-4 mb-2">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest text-white">Transaksi</span>
+            <div class="h-[1px] flex-1 bg-slate-800"></div>
+          </div>
+          <div class="bg-slate-800/30 rounded-2xl p-1.5 border border-slate-800/50">
+            <a href="pembelian.html" class="nav-link active"><i data-feather="shopping-bag" class="w-4 h-4"></i> Pembelian</a>
+            <a href="pembayaran.html" class="nav-link"><i data-feather="credit-card" class="w-4 h-4"></i> Pembayaran</a>
+            <a href="../pos/kasir.html" class="nav-link"><i data-feather="monitor" class="w-4 h-4"></i> Kasir (POS)</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="p-6 border-t border-slate-800">
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-3 px-4 py-3 bg-red-500/10 text-red-500 hover:bg-red-600 hover:text-white rounded-xl transition-all duration-300 font-bold text-sm border border-red-500/20">
+          <i data-feather="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden bg-white">
+      <header class="h-20 bg-white border-b border-slate-200 flex items-center px-10 shrink-0">
+        <h2 class="text-xl font-bold text-slate-800 tracking-tight flex items-center gap-3 uppercase">
+          <span class="p-2 bg-orange-50 text-orange-600 rounded-lg"><i data-feather="shopping-bag" class="w-4 h-4"></i></span>
+          Input Transaksi Pembelian
+        </h2>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-10 custom-scroll space-y-8">
+        <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-8">
+          <h3 class="text-sm font-bold text-slate-800 mb-6 flex items-center gap-2">
+            <i data-feather="info" class="w-4 h-4 text-orange-600"></i> Informasi Utama
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <div><label class="label-style">Supplier</label><select id="supplier_id" class="input-field"></select></div>
+            <div><label class="label-style">Gudang</label><select id="gudang_id" class="input-field"></select></div>
+            <div><label class="label-style">No. Invoice</label><input id="no_nota" placeholder="INV/PB/001" class="input-field"></div>
+            <div><label class="label-style">Tanggal</label><input type="date" id="tanggal" class="input-field"></div>
+            <div><label class="label-style">Keterangan</label><input id="keterangan" placeholder="..." class="input-field"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-8 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-slate-800 mb-6 flex items-center gap-2">
+              <i data-feather="box" class="w-4 h-4 text-orange-600"></i> Detail Item Barang
+            </h3>
+            <div class="flex flex-wrap items-end gap-4">
+              <div class="flex-1 min-w-[200px]"><label class="label-style">Pilih Item</label><select id="item_id" class="input-field"></select></div>
+              <div class="w-32"><label class="label-style">Qty</label><input type="number" id="qty" placeholder="0" class="input-field"></div>
+              <div class="w-48"><label class="label-style">Harga Beli</label><input type="number" id="harga" placeholder="Rp" class="input-field"></div>
+              <button onclick="addItem()" class="bg-slate-900 text-white px-6 py-2.5 rounded-xl font-bold hover:bg-orange-600 transition-all flex items-center gap-2 h-[46px]">
+                <i data-feather="plus" class="w-4 h-4"></i> Tambah
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-slate-50/80 text-slate-500 uppercase text-[11px] font-bold tracking-widest">
+                <tr>
+                  <th class="px-8 py-4">Nama Item</th>
+                  <th class="px-8 py-4 text-center">Qty</th>
+                  <th class="px-8 py-4">Harga Satuan</th>
+                  <th class="px-8 py-4">Subtotal</th>
+                  <th class="px-8 py-4 w-20"></th>
+                </tr>
+              </thead>
+              <tbody id="detailTable" class="divide-y divide-slate-50 text-sm text-slate-600"></tbody>
+            </table>
+          </div>
+
+          <div class="p-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p id="msg" class="text-sm font-semibold"></p>
+            </div>
+            <div class="flex items-center gap-8">
+              <div class="text-right">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Total Pembelian</span>
+                <span id="total" class="text-2xl font-black text-slate-800">0</span>
+              </div>
+              <button onclick="submitPembelian()" class="bg-orange-600 text-white px-10 py-4 rounded-2xl font-black shadow-lg shadow-orange-900/20 hover:scale-105 transition-all">
+                SIMPAN TRANSAKSI
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>feather.replace();</script>
+  <script src="../assets/js/config.js"></script>
+  <script src="pembelian.js"></script>
+</body>
+</html>
